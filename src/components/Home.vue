@@ -47,7 +47,14 @@ onMounted(() => {
     { threshold: 0.3 }
   )
 
-  if (sectionRef.value) observer.observe(sectionRef.value)
+  if (sectionRef.value) {
+    observer.observe(sectionRef.value)
+
+    // 🔴 CHANGED: Scroll to home on initial load
+    const navbarHeight = 60
+    const top = sectionRef.value.offsetTop - navbarHeight
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
 })
 </script>
 
@@ -146,4 +153,4 @@ onMounted(() => {
   .name { font-size: 1.8rem; }
   .text { font-size: 1.3rem; }
 }
-</style>    for this section to background i want tp add pic that take whole section as background pic
+</style>   

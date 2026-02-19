@@ -36,17 +36,17 @@ const goToSection = async (sectionId) => {
     await router.push('/')
   }
 
-  // Wait for DOM to render, then scroll
-  requestAnimationFrame(() => {
+  // 🔴 CHANGED: wait a tick for DOM to render
+  setTimeout(() => {
     const navbarHeight = 60
     const el = document.getElementById(sectionId)
     if (el) {
       const top = el.offsetTop - navbarHeight
       window.scrollTo({ top, behavior: 'smooth' })
     }
-
-  
-  })
+  }, 50) // wait 50ms for DOM
+  // Wait for DOM to render, then scroll
+ 
 }
 </script>
 
