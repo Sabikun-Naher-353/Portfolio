@@ -1,6 +1,6 @@
 <template>
   <section ref="sectionRef" class="section contact" id="contact">
-    <h1>Contact Me</h1><br>
+    <h1>Get in touch</h1><br>
     <h3>Connect with me on these platforms</h3><br>
 
     <div class="contact-links">

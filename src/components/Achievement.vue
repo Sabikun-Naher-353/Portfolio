@@ -46,7 +46,7 @@ const currentIndex = ref(0)
 
 const achievements = [
   { image: karate, short: 'Certificate for passing Karate Orange Belt Examination' },
-  { image: iupc, short: 'Certificate of Participation in IUPC' },
+  { image: iupc, short: 'Certificate of Participation in IMUPC' },
   { image: psc, short: 'Certificate for achieving GPA 5 in PSC' },
   { image: jsc, short: 'Certificate for achieving GPA 5 in JSC' },
   { image: ssc, short: 'Certificate for achieving GPA 4.83 in SSC' },

@@ -6,14 +6,7 @@
     <p class="animate line line1">
       A concise overview of my education, skills, and technical experience.
     </p>
-    <a
-      href="/resume.pdf"
-      download
-      class="animate line line2 download-btn"
-    >
-      Download Resume (PDF)
-    </a>
-
+   
     <div class="resume-preview animate line line3">
       <iframe
         src="/resume.pdf"
@@ -67,7 +60,6 @@ onMounted(() => {
 
 .resume.visible .title { transition-delay: 0.2s; }
 .resume.visible .line1 { transition-delay: 0.6s; }
-.resume.visible .line2 { transition-delay: 1s; }
 .resume.visible .line3 { transition-delay: 1.4s; }
 
 h2 {
@@ -82,22 +74,6 @@ h2 {
   margin: 15px auto;
   line-height: 1.6;
   color: white;
-}
-
-.download-btn {
-  display: inline-block;
-  padding: 12px 26px;
-  border: 2px solid white;
-  border-radius: 30px;
-  text-decoration: none;
-  color: white;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.download-btn:hover {
-  background: white;
-  color: black;
 }
 
 .resume-preview {

@@ -12,7 +12,7 @@
       </router-link>
 
       <router-link to="/activity" class="skill delay-3">
-        Extra Curricular
+        Extra Curricular Activities
       </router-link>
     </div>
   </section>

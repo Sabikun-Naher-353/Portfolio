@@ -16,7 +16,7 @@ html {
   overflow-x: hidden;
   scroll-behavior: smooth;
   
-  background-image: url('/bg.jpg'); /* put your GIF in public/ */
+  background-image: url('/bg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
