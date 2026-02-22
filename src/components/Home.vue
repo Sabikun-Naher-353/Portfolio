@@ -1,60 +1,45 @@
 <template> 
   <section ref="sectionRef" id="home" class="home">
-    <!-- 1️⃣ Hello text -->
-    <h2 class="animate hello">Hello everyone <br></h2><br><br>
-
-    <!-- 2️⃣ Profile Image -->
+    <h2 class="animate hello">Hello Everyone <br></h2><br><br>
     <img src="/profile.jpg" alt="Profile" class="profile-pic animate pic" /><br>
-
-    <!-- 3️⃣ Name with wave animation -->
     <h1 class="name">
       <span
-        v-for="(char, index) in nameChars"
-        :key="index"
-        class="wave"
-        :style="{ 'animation-delay': `${1.1 + index * 0.02}s` }"
-
+        v-for="(word, wIndex) in nameWords"
+        :key="wIndex"
+        class="word"
       >
-        {{ char }}
+        <span
+          v-for="(char, cIndex) in word"
+          :key="cIndex"
+          class="wave"
+          :style="{ 'animation-delay': `${1.1 + wIndex * 0.25 + cIndex * 0.03}s` }"
+        >
+          {{ char }}
+        </span>
       </span>
     </h1>
-
-    <!-- 4️⃣ Welcome text -->
     <p class="animate text"><br>Welcome to my portfolio!</p>
   </section>
-</template> 
+</template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 
 const sectionRef = ref(null)
-
 const name = "I'm Sabikun Naher Islam Amrin"
-const nameChars = computed(() =>
-  name.split('').map(char => (char === ' ' ? '\u00A0' : char))
+const nameWords = computed(() =>
+  name.split(' ').map(word => word.split(''))
 )
 
 onMounted(() => {
   const observer = new IntersectionObserver(
     ([entry]) => {
       const section = entry.target
-      if (entry.isIntersecting) {
-        section.classList.add('visible')
-      } else {
-        section.classList.remove('visible')
-      }
+      section.classList.toggle('visible', entry.isIntersecting)
     },
     { threshold: 0.3 }
   )
-
-  if (sectionRef.value) {
-    observer.observe(sectionRef.value)
-
-    // 🔴 CHANGED: Scroll to home on initial load
-    const navbarHeight = 60
-    const top = sectionRef.value.offsetTop - navbarHeight
-    window.scrollTo({ top, behavior: 'smooth' })
-  }
+  if (sectionRef.value) observer.observe(sectionRef.value)
 })
 </script>
 
@@ -68,21 +53,18 @@ onMounted(() => {
   text-align: center;
   padding: 20px;
   box-sizing: border-box;
-  background: white;
 }
 
-/* ===== Profile ===== */
 .profile-pic {
   width: 250px;
   height: 250px;
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 20px;
-  border: 20px solid #79553d;
+  margin-bottom: 10px;
+  border: 10px solid #B99644;
   box-shadow: 0 4px 15px rgba(0,0,0,0.4);
 }
 
-/* ===== Base animation ===== */
 .animate {
   opacity: 0;
   transform: translateY(30px);
@@ -94,63 +76,56 @@ onMounted(() => {
   transform: translateY(0);
 }
 
-/* ===== ORDER TIMING ===== */
 .home.visible .hello { transition-delay: 0.1s; }
 .home.visible .pic   { transition-delay: 0.6s; }
 .home.visible .name  { transition-delay: 1.1s; }
 .home.visible .text  { transition-delay: 2.1s; }
 
-/* ===== Name wave animation ===== */
 .name {
-  display: inline-block;
-  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em;
+  font-size: 2.4rem;
+  color: white;
+  z-index: 1;
 }
 
+.word { white-space: nowrap; }
 .wave {
   display: inline-block;
   opacity: 0;
   transform: translateY(50px);
 }
-
 .home.visible .wave {
   animation: waveUp 0.4s forwards;
-  animation-delay: .5s;
 }
 
 @keyframes waveUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===== Typography ===== */
 .hello {
   font-size: 2.8rem;
   margin-bottom: 10px;
-  color: black;
-  ont-family: 'Dancing Script', cursive;
-
+  color: white;
   font-weight: 600;
   letter-spacing: 1px;
-}
-
-.name {
-  font-size: 2.4rem;
-  color: black;
+  z-index: 1;
 }
 
 .text {
   font-size: 1.6rem;
-  color: black;
+  color: white;
   margin-top: 10px;
+  z-index: 1;
 }
 
-/* ===== Responsive ===== */
 @media (max-width: 600px) {
+  .name { font-size: 1.6rem; line-height: 1.35; padding: 0 12px; }
+  .wave { transform: translateY(30px); }
   .profile-pic { width: 120px; height: 120px; }
-  .hello { font-size: 1.2rem; }
-  .name { font-size: 1.8rem; }
+  .hello { font-size: 1.8rem; }
   .text { font-size: 1.3rem; }
 }
-</style>   
+</style>

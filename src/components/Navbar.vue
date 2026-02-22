@@ -1,23 +1,21 @@
 <template>
   <nav class="navbar">
-    <!-- Hamburger button -->
     <div class="menu-btn" @click="toggleMenu">☰</div>
-
-    <!-- Menu list -->
     <ul :class="{ show: isOpen }">
-      <li @click="goToSection('home')">Home</li>
-      <li @click="goToSection('about')">About</li>
-      <li @click="goToSection('education')">Education</li>
-      <li @click="goToSection('skills')">Skills</li>
-      <li @click="goToSection('achievement')">Achievement</li>
-      <li @click="goToSection('projects')">Projects</li>
-      <li @click="goToSection('contact')">Contact</li>
+      <li :class="{ active: activeSection === 'home' }" @click="goToSection('home')">Home</li>
+      <li :class="{ active: activeSection === 'about' }" @click="goToSection('about')">About</li>
+      <li :class="{ active: activeSection === 'education' }" @click="goToSection('education')">Education</li>
+      <li :class="{ active: activeSection === 'skills' }" @click="goToSection('skills')">Skills</li>
+      <li :class="{ active: activeSection === 'achievement' }" @click="goToSection('achievement')">Achievement</li>
+      <li :class="{ active: activeSection === 'projects' }" @click="goToSection('projects')">Projects</li>
+      <li :class="{ active: activeSection === 'resume' }" @click="goToSection('resume')">Resume</li>
+      <li :class="{ active: activeSection === 'contact' }" @click="goToSection('contact')">Contact</li>
     </ul>
   </nav>
 </template>
 
-<script setup>
-import { ref } from 'vue'
+<<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 const isOpen = ref(false)
@@ -30,13 +28,9 @@ const toggleMenu = () => {
 
 const goToSection = async (sectionId) => {
   isOpen.value = false
-
-  // If we are NOT on home page, go there first
   if (route.path !== '/') {
     await router.push('/')
   }
-
-  // 🔴 CHANGED: wait a tick for DOM to render
   setTimeout(() => {
     const navbarHeight = 60
     const el = document.getElementById(sectionId)
@@ -44,14 +38,45 @@ const goToSection = async (sectionId) => {
       const top = el.offsetTop - navbarHeight
       window.scrollTo({ top, behavior: 'smooth' })
     }
-  }, 50) // wait 50ms for DOM
-  // Wait for DOM to render, then scroll
- 
+  }, 50)
 }
-</script>
 
+// Active section
+const activeSection = ref('home')
+const sections = ['home','about','education','skills','achievement','projects','resume','contact']
+
+const updateActiveSection = () => {
+  const scrollPos = window.scrollY + 80 // offset for navbar
+  const windowBottom = scrollPos + window.innerHeight
+
+  for (let i = sections.length - 1; i >= 0; i--) {
+    const el = document.getElementById(sections[i])
+    if (el) {
+      const top = el.offsetTop
+      const bottom = top + el.offsetHeight
+
+      // check if section is in viewport
+      if ((scrollPos >= top && scrollPos < bottom) || (windowBottom >= bottom && i === sections.length - 1)) {
+        activeSection.value = sections[i]
+        return
+      }
+    }
+  }
+
+  // fallback top of page
+  activeSection.value = 'home'
+}
+
+onMounted(() => {
+  window.addEventListener('scroll', updateActiveSection)
+  updateActiveSection() // check active section on load
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateActiveSection)
+})
+</script>
 <style scoped>
-/* Navbar container */
 .navbar {
   position: fixed;
   top: 20px;
@@ -59,7 +84,6 @@ const goToSection = async (sectionId) => {
   z-index: 1000;
 }
 
-/* Hamburger button */
 .menu-btn {
   font-size: 26px;
   padding: 8px 14px;
@@ -67,9 +91,9 @@ const goToSection = async (sectionId) => {
   cursor: pointer;
   user-select: none;
   z-index: 1100;
+  color: white;
 }
 
-/* Menu list */
 ul {
   list-style: none;
   margin: 0;
@@ -77,31 +101,62 @@ ul {
   border-radius: 8px;
   display: none;
   flex-direction: column;
-  gap: 10px; 
+  gap: 10px;
   position: absolute;
   right: 0;
   top: 45px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
-/* Show menu */
 ul.show {
   display: flex;
 }
 
-/* Menu items */
 li {
   cursor: pointer;
-  color: black;
+  color: white;
   font-weight: bold;
-  transition: color 0.3s;
+  transition: color 0.3s, transform 0.2s;
 }
 
 li:hover {
-  color: #B07A4A;
+  color: #CDB474;
+  transform: translateX(5px);
 }
 
-/* Desktop */
+li.active {
+  color: #CDB474;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767px) {
+  ul {
+    position: fixed;
+    top: 50px;               
+    right: 10px;             
+    width: 180px;         
+    height: auto;         
+    background-color: rgba(12, 42, 86, 0.95);
+    flex-direction: column;
+    padding: 20px;
+    gap: 15px;
+    border-radius: 10px;
+    z-index: 1050;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  ul.show {
+    transform: translateY(0); 
+    opacity: 1;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
 @media (min-width: 768px) {
   .menu-btn { display: none; }
 
@@ -116,6 +171,8 @@ li:hover {
     box-shadow: none;
   }
 
-  li { color: black; }
+  li { color: white; transform: none; }
+
+  li:hover { color: #CDB474; transform: none; }
 }
 </style>

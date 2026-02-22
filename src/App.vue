@@ -7,29 +7,34 @@
 import Navbar from './components/Navbar.vue'
 </script>
 
-
 <style>
-/* 🔴 CHANGED: html is the ONLY scroll container */
+/* 🔴 html is the ONLY scroll container */
 html {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow-y: auto;        /* ✅ single scrollbar */
+  overflow-y: auto;
   overflow-x: hidden;
   scroll-behavior: smooth;
-  background-color: white;
+  
+  /* 🌍 GLOBAL ANIMATED GIF BACKGROUND */
+  background-image: url('/bg.jpg'); /* put your GIF in public/ */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   box-sizing: border-box;
 }
 
-/* 🔴 CHANGED: body does NOT create a scrollbar */
+/* 🔴 body does NOT create scrollbar */
 body {
   margin: 0;
   padding: 0;
   width: 100%;
-  overflow: visible;       /* ✅ allows html to scroll */
+  overflow: visible;
 }
 
-/* unchanged */
+/* global box sizing */
 *, *::before, *::after {
   box-sizing: inherit;
 }
@@ -38,13 +43,10 @@ body {
   width: 100%;
 }
 
-/* Sections */
+/* Sections fully transparent to show GIF background */
 section {
   width: 100%;
-
-  /* 🔴 CHANGED: NO height math, NO calc */
   min-height: 100vh;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -52,13 +54,16 @@ section {
   padding: 20px;
   text-align: center;
   scroll-margin-top: 60px;
+  background: transparent; /* allows GIF to show through */
+  border-radius: 0;
 }
 
-/* unchanged */
+/* reset spacing inside sections */
 section > * {
   margin: 0;
 }
 
+/* make images & videos responsive */
 img, video {
   max-width: 100%;
   height: auto;

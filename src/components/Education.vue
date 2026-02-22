@@ -3,41 +3,39 @@
     <h2 class="title">Education</h2>
 
     <div class="edu-list">
-      <!-- School 1 -->
+  
       <a
         href="https://www.gaghscsyl.edu.bd"
         target="_blank"
         rel="noopener noreferrer"
         class="edu-card delay-1"
       >
-        <h3>SSC</h3>
+        <h3>SSC (2018-2019)</h3>
         <img :src="logo1" alt="School Logo" class="edu-logo" />
         <p class="edu-name">Govt. Agragami Girl's High School & College, Sylhet</p>
       </a>
 
-      <!-- School 2 -->
       <a
         href="https://www.scholarshomesylhet.edu.bd"
         target="_blank"
         rel="noopener noreferrer"
         class="edu-card delay-2"
       >
-        <h3>HSC</h3>
+        <h3>HSC (2020-2021)</h3>
         <img :src="logo2" alt="School Logo" class="edu-logo" />
         <p class="edu-name">SCHOLARSHOME</p>
       </a>
 
-      <!-- School 3 -->
       <a
         href="https://www.metrouni.edu.bd"
         target="_blank"
         rel="noopener noreferrer"
         class="edu-card delay-3"
       >
-        <h3>B.SC in CSE</h3>
+        <h3>B.SC in CSE (2023-Present)</h3>
         <img :src="logo3" alt="School Logo" class="edu-logo" />
         <p class="edu-name">Metropolitan University, Sylhet, Bangladesh</p>
-      </a>
+      </a> 
     </div>
   </section>
 </template>
@@ -45,7 +43,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-/* ✅ RELATIVE IMPORTS (THIS FIXES THE ERROR) */
 import logo1 from '../assets/logo1.jpg'
 import logo2 from '../assets/logo2.jpg'
 import logo3 from '../assets/logo3.jpg'
@@ -78,7 +75,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-/* ===== Section ===== */
+
 .section {
   min-height: 100vh;
   padding: 60px 20px 100px;
@@ -97,18 +94,15 @@ onBeforeUnmount(() => {
 }
 
 .education {
-  background: white;
-  color: black;
+  color: white;
 }
 
-/* ===== Title ===== */
 .title {
   font-size: 2.4rem;
-  margin-bottom: 90px;
+  margin-bottom: 40px;
   letter-spacing: 1px;
 }
 
-/* ===== Cards Wrapper ===== */
 .edu-list {
   display: flex;
   gap: 50px;
@@ -116,12 +110,11 @@ onBeforeUnmount(() => {
   justify-content: center;
 }
 
-/* ===== Card ===== */
 .edu-card {
-  width: 260px;
-  padding: 30px 20px;
+  width: 300px;
+  padding: 05px 20px;
   border-radius: 14px;
-  background: #B07A4A;
+  background: #B99644;
 
   display: flex;
   flex-direction: column;
@@ -132,30 +125,26 @@ onBeforeUnmount(() => {
   color: white;
   font-weight: 600;
 
-  /* Entrance animation */
   opacity: 0;
   transform: translateY(60px) scale(0.95);
 
-  /* Separate transitions */
   transition:
     opacity 0.6s ease,
     transform 0.6s ease,
     box-shadow 0.4s ease,
 }
-/* ===== Logo ===== */
+
 .edu-logo {
   width: 110px;
   height: 110px;
   object-fit: contain;
 }
 
-/* ===== Name ===== */
 .edu-name {
   font-size: 1.1rem;
   text-align: center;
 }
 
-/* ===== Animation ===== */
 .section.visible .edu-card {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -165,17 +154,13 @@ onBeforeUnmount(() => {
 .delay-2 { transition-delay: 0.7s; }
 .delay-3 { transition-delay: 1s; }
 
-/* ===== Hover ===== */
-
-
 .edu-card:hover {
   transform: translateY(-6px) scale(1.18);
-  background-color: #79553d;
+  background-color: #CDB474;
   color: white;
   box-shadow: 0 18px 40px rgba(0,0,0,0.2);
 }
 
-/* ===== Mobile ===== */
 @media (max-width: 600px) {
   .edu-list {
     flex-direction: column;

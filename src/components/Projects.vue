@@ -8,17 +8,17 @@
         target="_blank"
         class="project delay-1"
       >
-        <img src="@/assets/logos/gh.png" alt="GitHub" />
-        <span>Project One</span>
+        <img src="@/assets/logos/m.png" alt="GitHub" />
+        <span><h3>Memory Game</h3></span>
       </a>
 
       <a
-        href="https://github.com/Sabikun-Naher-353/movie-and-book-recommender.git"
+        href="https://github.com/Sabikun-Naher-353/movie_and_book_reccomendation.git"
         target="_blank"
         class="project delay-2"
       >
-        <img src="@/assets/logos/gh.png" alt="GitHub" />
-        <span>Project Two</span>
+        <img src="@/assets/logos/g.png" alt="GitHub" />
+        <span><h3>Movies & Books Recommendation</h3></span>
       </a>
 
       <a
@@ -26,8 +26,8 @@
         target="_blank"
         class="project delay-3"
       >
-        <img src="@/assets/logos/gh.png" alt="GitHub" />
-        <span>Project Three</span>
+        <img src="@/assets/logos/p.png" alt="GitHub" />
+        <span><h3>Diseases Prediction</h3></span>
       </a>
     </div>
   </section>
@@ -84,8 +84,7 @@ onBeforeUnmount(() => {
 }
 
 .projects {
-  background: white;
-  color: black;
+  color: white;
 }
 
 .title {
@@ -105,7 +104,7 @@ onBeforeUnmount(() => {
   min-width: 220px;
   text-align: center;
 
-  background: #B07A4A;
+  background: #B99644;
   padding: 22px 32px;
   border-radius: 12px;
 
@@ -137,13 +136,13 @@ onBeforeUnmount(() => {
 
 .project:hover {
   transform: translateY(-6px) scale(1.08);
-  background-color: #79553d;
+  background-color: #CDB474;
   box-shadow: 0 18px 40px rgba(0,0,0,0.18);
 }
 
 .project img {
-  width: 40px;
-  height: 40px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
 }
 

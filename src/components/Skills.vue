@@ -70,9 +70,8 @@ onBeforeUnmount(() => {
   transform: translateY(0);
 }
 
-.skills {
-  background: white;
-  color: black;
+.skills {;
+  color: white;
 }
 
 /* ===== Title ===== */
@@ -95,7 +94,7 @@ onBeforeUnmount(() => {
   min-width: 220px;
   text-align: center;
 
-  background: #B07A4A;   
+  background: #B99644;   
   padding: 22px 32px;
   border-radius: 12px;
 
@@ -124,7 +123,7 @@ onBeforeUnmount(() => {
 /* ===== Hover Effect ===== */
 .skill:hover {
   transform: translateY(-6px) scale(1.08);
-  background-color: #79553d;
+  background-color: #CDB474;
   transition: background-color 0.25s ease;
 }
 

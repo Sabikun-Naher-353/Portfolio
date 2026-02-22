@@ -41,45 +41,38 @@ onMounted(() => {
   min-height: 80vh;
 }
 
-.about {
-  background-color: white;
-}
-
-/* Base animation */
 .animate {
   opacity: 0;
   transform: translateY(40px);
   transition: all 0.8s ease;
 }
 
-/* Visible state */
 .about.visible .animate {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Delays for line-by-line effect */
 .about.visible .title { transition-delay: 0.2s; }
 .about.visible .line1 { transition-delay: 0.6s; }
 .about.visible .line2 { transition-delay: 1s; }
 
-/* Typography */
 h2 {
   font-size: 2rem;
   margin-bottom: 20px;
+  color: white
 }
 
 .line {
   font-size: 1.5rem;
   max-width: 900px;
-  margin: 10px auto;
+  margin: 10px auto;  
   line-height: 1.6;
+  color: white
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   .section { padding: 120px 15px; }
   h2 { font-size: 1.6rem; }
-  .line { font-size: 1rem; }
+  .line { font-size: 1rem;  }
 }
 </style>

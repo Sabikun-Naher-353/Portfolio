@@ -35,11 +35,13 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* ===== Page ===== */
+
 .computer-page {
   min-height: 100vh;
   padding: 90px 20px 60px;
-  background: white;
+
+  background: 
+    url('/bg.jpg') center/cover no-repeat;
 
   display: flex;
   flex-direction: column;
@@ -55,15 +57,14 @@ onMounted(() => {
   transform: translateY(0);
 }
 
-/* ===== Title ===== */
 .title {
   font-size: 2.6rem;
   margin-bottom: 60px;
   letter-spacing: 1px;
-  color: #333;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5); 
 }
 
-/* ===== Grid ===== */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -72,9 +73,8 @@ onMounted(() => {
   max-width: 900px;
 }
 
-/* ===== Skill Box ===== */
 .skill-box {
-  background: #B07A4A;
+  background: #B99644;
   padding: 30px 20px;
   border-radius: 14px;
 
@@ -92,7 +92,6 @@ onMounted(() => {
     box-shadow 0.3s ease;
 }
 
-/* ===== Sequential Entrance ===== */
 .computer-page.visible .skill-box {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -107,10 +106,6 @@ onMounted(() => {
 .delay-7 { transition-delay: 1.1s; }
 .delay-8 { transition-delay: 1.25s; }
 
-/* ===== Hover Effect ===== */
-
-
-/* ===== Mobile ===== */
 @media (max-width: 600px) {
   .title {
     font-size: 2rem;
@@ -119,6 +114,10 @@ onMounted(() => {
   .skill-box {
     font-size: 1.1rem;
     padding: 24px 16px;
+  }
+
+  .computer-page {
+    background-position: top; 
   }
 }
 </style>

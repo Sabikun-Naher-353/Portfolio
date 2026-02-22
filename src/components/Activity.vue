@@ -30,11 +30,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-/* ===== Page ===== */
 .activity-page {
   min-height: 100vh;
   padding: 90px 20px 60px;
-  background: white;
+
+  background: 
+    url('/bg.jpg') center/cover no-repeat;
 
   display: flex;
   flex-direction: column;
@@ -50,15 +51,14 @@ onMounted(() => {
   transform: translateY(0);
 }
 
-/* ===== Title ===== */
 .title {
   font-size: 2.6rem;
   margin-bottom: 60px;
   letter-spacing: 1px;
-  color: #333;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5); 
 }
 
-/* ===== Grid ===== */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -67,16 +67,14 @@ onMounted(() => {
   max-width: 700px;
 }
 
-/* ✅ CENTER THE LAST BOX */
 .skills-grid .skill-box:last-child {
   grid-column: 1 / -1;
   justify-self: center;
   max-width: 420px;
 }
 
-/* ===== Skill Box ===== */
 .skill-box {
-  background: #B07A4A;
+  background: #B99644;
   padding: 35px 25px;
   border-radius: 16px;
 
@@ -94,7 +92,6 @@ onMounted(() => {
     box-shadow 0.3s ease;
 }
 
-/* ===== Sequential Entrance ===== */
 .activity-page.visible .skill-box {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -104,8 +101,6 @@ onMounted(() => {
 .delay-2 { transition-delay: 0.55s; }
 .delay-3 { transition-delay: 0.8s; }
 
-
-/* ===== Mobile ===== */
 @media (max-width: 600px) {
   .title {
     font-size: 2rem;
@@ -116,10 +111,13 @@ onMounted(() => {
     padding: 26px 18px;
   }
 
-  /* Reset spanning on mobile (single column anyway) */
   .skills-grid .skill-box:last-child {
     grid-column: auto;
     max-width: 100%;
+  }
+
+  .activity-page {
+    background-position: top;
   }
 }
 </style>
