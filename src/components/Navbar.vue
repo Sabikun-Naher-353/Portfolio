@@ -41,12 +41,11 @@ const goToSection = async (sectionId) => {
   }, 50)
 }
 
-// Active section
 const activeSection = ref('home')
 const sections = ['home','about','education','skills','achievement','projects','resume','contact']
 
 const updateActiveSection = () => {
-  const scrollPos = window.scrollY + 80 // offset for navbar
+  const scrollPos = window.scrollY + 80 
   const windowBottom = scrollPos + window.innerHeight
 
   for (let i = sections.length - 1; i >= 0; i--) {
@@ -54,8 +53,6 @@ const updateActiveSection = () => {
     if (el) {
       const top = el.offsetTop
       const bottom = top + el.offsetHeight
-
-      // check if section is in viewport
       if ((scrollPos >= top && scrollPos < bottom) || (windowBottom >= bottom && i === sections.length - 1)) {
         activeSection.value = sections[i]
         return
@@ -63,13 +60,12 @@ const updateActiveSection = () => {
     }
   }
 
-  // fallback top of page
   activeSection.value = 'home'
 }
 
 onMounted(() => {
   window.addEventListener('scroll', updateActiveSection)
-  updateActiveSection() // check active section on load
+  updateActiveSection() 
 })
 
 onBeforeUnmount(() => {
@@ -128,7 +124,6 @@ li.active {
   color: #CDB474;
 }
 
-/* Mobile adjustments */
 @media (max-width: 767px) {
   ul {
     position: fixed;
