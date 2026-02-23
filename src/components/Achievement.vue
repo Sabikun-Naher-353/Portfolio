@@ -177,7 +177,7 @@ onMounted(() => {
   }
 
   .achievement-box {
-    width: 260px;
+    width: 300px;
   }
 
   .nav-arrow {
