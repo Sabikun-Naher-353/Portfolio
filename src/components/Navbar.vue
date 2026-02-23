@@ -45,7 +45,7 @@ const activeSection = ref('home')
 const sections = ['home','about','education','skills','achievement','projects','resume','contact']
 
 const updateActiveSection = () => {
-  if (route.path !== '/') return   // 🔥 prevent auto-home when not on main page
+  if (route.path !== '/') return   
 
   const scrollPos = window.scrollY + 80 
   const windowBottom = scrollPos + window.innerHeight
@@ -74,7 +74,6 @@ onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateActiveSection)
 })
 
-/* ✅ ADDED THIS PART ONLY */
 watch(() => route.path, (newPath) => {
   if (newPath === '/') {
     updateActiveSection()

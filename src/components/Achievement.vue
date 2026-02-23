@@ -10,8 +10,6 @@
       <button class="nav-arrow left" @click="prevAchievement">
         ‹
       </button>
-
-      <!-- Key added to re-trigger animation -->
       <div class="achievement-box" :key="currentIndex">
         <div class="image-box">
           <img :src="currentAchievement.image" alt="achievement image" />
