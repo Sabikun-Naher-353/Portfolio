@@ -73,9 +73,10 @@ onMounted(() => {
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (entry.isIntersecting) {
-        // Make section visible
         entry.target.classList.add('visible')
         animateLinks()
+      } else {
+        entry.target.classList.remove('visible')
       }
     },
     { threshold: 0.2 }

@@ -30,7 +30,6 @@ const setupObserver = () => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible')
       } else {
-        // 🔁 reset when leaving viewport
         entry.target.classList.remove('visible')
       }
     },

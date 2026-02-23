@@ -14,8 +14,8 @@
   </nav>
 </template>
 
-<<script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+<script setup>
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 const isOpen = ref(false)
@@ -45,6 +45,8 @@ const activeSection = ref('home')
 const sections = ['home','about','education','skills','achievement','projects','resume','contact']
 
 const updateActiveSection = () => {
+  if (route.path !== '/') return   // 🔥 prevent auto-home when not on main page
+
   const scrollPos = window.scrollY + 80 
   const windowBottom = scrollPos + window.innerHeight
 
@@ -71,7 +73,18 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateActiveSection)
 })
+
+/* ✅ ADDED THIS PART ONLY */
+watch(() => route.path, (newPath) => {
+  if (newPath === '/') {
+    updateActiveSection()
+  } else {
+    // When you go to other pages from Skills
+    activeSection.value = 'skills'
+  }
+})
 </script>
+
 <style scoped>
 .navbar {
   position: fixed;
